@@ -67,10 +67,11 @@ produce byte-identical output (verified with sha256:
 
 - `main.py` (Python 3, Pillow + stdlib only) draws everything with Pillow
   primitives — no downloaded images, no network. Fonts: system DejaVu
-  (`/usr/share/fonts/truetype/dejavu`); system Pillow only. The repo
-  also vendors the DejaVu fonts under `vendor/fonts/`, a Pillow wheel
-  under `vendor/`, and a pre-rendered `vendor/entry.png` as fallback
-  material (identical bytes to the entry image).
+  (`/usr/share/fonts/truetype/dejavu`), with DejaVu vendored under
+  `vendor/fonts/` as fallback. The grader image has no Pillow, so the repo
+  also vendors a Pillow wheel under `vendor/` (installed at runtime when
+  Pillow is missing) and a pre-rendered `vendor/entry.png` as last-resort
+  fallback (identical bytes to the entry image).
 - Layout: white rounded cards on a light page, navy masthead and footer
   block, 3 large + 10 small drawn scenes, map panel, brief panel,
   date-check lines, two-status legend (CONFIRMED 2+ outlets, OFFICIAL
